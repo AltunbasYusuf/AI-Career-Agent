@@ -23,8 +23,8 @@ llm = ChatGoogleGenerativeAI(
 )
 
 # Page Configuration
-# Setting the page title and icon to make it look professional when I open it in the browser.
-st.set_page_config(page_title="AI Career Agent", page_icon="🚀", layout="wide")
+# Setting the page title to make it look professional when I open it in the browser.
+st.set_page_config(page_title="AI Career Agent", layout="wide")
 
 # --- Helper Functions ---
 
@@ -95,40 +95,40 @@ def optimize_cv_for_job(cv_text, job_description):
     
     Please respond in the following format (Use Markdown):
     
-    ### 1. 🎯 Match Analysis
+    ### 1. Match Analysis
     * **Current Score:** (How well does my CV currently fit this job? /100)
     * **Missing Keywords:** (Critical terms present in the ad but missing from my CV).
     
-    ### 2. ✍️ Summary Section Suggestion
+    ### 2. Summary Section Suggestion
     (Write a new, striking 2-3 sentence 'About Me' section for the top of my CV that aligns with this job's vision.)
     
-    ### 3. 🛠️ Experience Bullet Point Enhancements (STAR Method)
+    ### 3. Experience Bullet Point Enhancements (STAR Method)
     (Pick 2-3 of my experience items and rewrite them using the 'STAR Technique' to match the job requirements.)
     
-    ### 4. 🚀 Project Recommendation
+    ### 4. Project Recommendation
     (One specific project idea I should add to my portfolio just to land this specific job.)
     """
     return get_clean_response(prompt)
 
 # --- User Interface (UI) ---
-st.title("🚀 AI Career & CV Agent")
+st.title("AI Career & CV Agent")
 st.markdown("Upload your CV to get a general career plan or optimize it for a specific job application.")
 
 # Sidebar - File Upload
 with st.sidebar:
-    st.header("📂 Your Profile")
+    st.header("Your Profile")
     # I'm using the file uploader widget here so I can easily drop my PDF.
     uploaded_file = st.file_uploader("Upload Your CV (PDF)", type="pdf")
     
     if uploaded_file:
         cv_text = extract_text_from_pdf(uploaded_file)
-        st.success("CV Uploaded Successfully ✅")
+        st.success("CV Uploaded Successfully ")
     else:
         cv_text = None
 
 # Tabs for different functionalities
 # I split the app into two tabs to keep the interface clean.
-tab1, tab2 = st.tabs(["🗺️ Career Roadmap", "🎯 Job-Specific Optimization"])
+tab1, tab2 = st.tabs(["Career Roadmap", "Job-Specific Optimization"])
 
 # --- TAB 1: General Career Plan ---
 with tab1:
